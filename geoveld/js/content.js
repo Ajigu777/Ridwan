@@ -26,6 +26,7 @@ function seo(S){if(S.seoTitle)document.title=S.seoTitle;if(S.seoDesc){let m=q('m
 function apply(X){const S=X.settings||{};seo(S);
 if(img(S.heroImg)){const h=q(".hw img");if(h){h.src=img(S.heroImg);h.removeAttribute("width");h.removeAttribute("height")}}
 if(img(S.aboutImg)){const a=q(".ab .wr img");if(a){a.src=img(S.aboutImg);a.removeAttribute("width");a.removeAttribute("height");a.alt="About Geoveld"}}
+if((S.aboutText||"").trim()){const box=q("#about .ab").lastElementChild,link=box.querySelector(".also"),ps=[...box.querySelectorAll(":scope > p")];ps.forEach(p=>p.remove());link.insertAdjacentHTML("beforebegin",S.aboutText.split(/\n\s*\n/).map((t,i)=>`<p class="rv"${i?' style="margin-top:16px"':""}>${e(t.trim())}</p>`).join(""))}
 const sv=X.services;if(sv&&sv.length){qa("#services .row").forEach(r=>r.remove());
 q("#stmt").insertAdjacentHTML("afterend",sv.map((s,i)=>`<a class="row rv" href="#contact"><span class="n">${num(i)}</span><h3>${e(s.t)}</h3><p>${e(s.d)}</p>${img(s.img)?`<img src="${img(s.img)}" alt="">`:""}<i class="ar">↗</i></a>`).join(""));
 const mt=q(".mt");if(mt){const one=sv.map(s=>`<span>${e(s.t)}</span>`).join("");mt.innerHTML=one.repeat(Math.max(1,Math.ceil(6/sv.length))*2)}}
