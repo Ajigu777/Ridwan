@@ -26,7 +26,7 @@ grant execute on function public.is_admin() to authenticated;
 create table public.content_items (
   id uuid primary key default gen_random_uuid(),
   site text not null check (site in ('illustrasuite', 'geoveld')),
-  collection text not null check (collection in ('services', 'projects', 'clients', 'testimonials', 'approach')),
+  collection text not null check (collection in ('hero', 'services', 'projects', 'clients', 'testimonials', 'approach')),
   data jsonb not null default '{}',                 -- title, description, link, etc.
   status text not null default 'draft' check (status in ('draft', 'published')),
   is_sample boolean not null default false,

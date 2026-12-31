@@ -45,6 +45,7 @@ The admin signs in with your email and password, then a 6-digit Google Authentic
 
 Set up once:
 1. Create a Supabase project, then run `docs/supabase-setup.sql` in its SQL Editor.
+   If the project was set up before hero-slide support, also run `docs/migrations/20261231-add-hero-collection.sql`.
 2. Authentication: turn OFF "Allow new users to sign up", create your own user, then make yourself admin:
    `insert into public.admins (user_id) select id from auth.users where email = 'YOUR_EMAIL';`
 3. Authentication: check that Multi-Factor (authenticator app / TOTP) is on.
