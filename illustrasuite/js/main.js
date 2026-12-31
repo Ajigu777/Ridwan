@@ -58,15 +58,16 @@ function menu(o){hd.classList.toggle("open",o);$("#menu").setAttribute("aria-exp
 $("#menu").onclick=()=>menu(!hd.classList.contains("open"));
 $("nav").onclick=e=>{if(e.target.tagName==="A")menu(false)};
 addEventListener("scroll",()=>hd.classList.toggle("on",scrollY>30),{passive:true});
-(function hero(){const H=$("#hero"),L=H.querySelectorAll(".hs"),B=H.querySelectorAll("#hbar button");let n=0,x=0,stop=calm;
+function hero(){const H=$("#hero"),L=H.querySelectorAll(".hs"),B=H.querySelectorAll("#hbar button");let n=0,x=0,stop=calm;
 H.querySelectorAll("img[data-i]").forEach(m=>m.src=IMG[m.dataset.i]||IMG[0]);
 function go(k){n=(k+L.length)%L.length;L.forEach((e,i)=>e.classList.toggle("on",i===n));B.forEach((e,i)=>{e.classList.remove("on");void e.offsetWidth;e.classList.toggle("on",i===n)})}
 function pause(v){stop=v;H.classList.toggle("stop",v);if(!v)go(n)}
 B.forEach((b,i)=>b.onclick=()=>go(i));$("#hprev").onclick=()=>go(n-1);$("#hnext").onclick=()=>go(n+1);
-H.addEventListener("animationend",e=>{if(e.animationName==="fill"&&!stop)go(n+1)});
-H.addEventListener("touchstart",e=>x=e.touches[0].clientX,{passive:true});
-H.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>50)go(n+(d<0?1:-1))});
-pause(stop);if(stop)go(0)})();
+H.onanimationend=e=>{if(e.animationName==="fill"&&!stop)go(n+1)};
+H.ontouchstart=e=>x=e.touches[0].clientX;
+H.ontouchend=e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>50)go(n+(d<0?1:-1))};
+pause(stop);if(stop)go(0)}
+window.addEventListener("site-content-updated",hero);hero();
 let seen;try{seen=localStorage.getItem("seen");localStorage.setItem("seen",1)}catch(e){}
 if(seen)$("#load").remove();else setTimeout(()=>$("#load").classList.add("x"),1100);
 if(window.Swiper)new Swiper(".swiper",{pagination:{el:".pg",clickable:true}});

@@ -7,15 +7,15 @@ const ok=/^https:\/\/\S+\.supabase\.co\/?$/.test(C.SUPABASE_URL||"")&&K&&!secret
 window.DBX={};
 window.CONTENT_READY=new Promise(done=>{
 if(!ok){done();return}
-root.style.visibility="hidden";let over=false;
-const fin=()=>{root.style.visibility="";done()};
+root.style.visibility="hidden";let over=false,finished=false;
+const fin=()=>{root.style.visibility="";if(!finished){finished=true;done()}};
 const t=setTimeout(()=>{over=true;fin()},2500);setTimeout(()=>{root.style.visibility=""},4000);
 (async()=>{try{
 const sb=window.supabase.createClient(C.SUPABASE_URL.replace(/\/$/,""),K,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
 const[c,s]=await Promise.all([sb.from("content_items").select("*").eq("site",SITE).eq("status","published").order("sort"),sb.from("site_settings").select("data").eq("site",SITE).maybeSingle()]);
 const d={};if(!c.error)(c.data||[]).forEach(r=>(d[r.collection]=d[r.collection]||[]).push({...r.data,id:r.id,sample:r.is_sample}));
 if(!s.error&&s.data)d.settings=s.data.data||{};
-if(!over){window.DBX=d;apply(d)}
+window.DBX=d;apply(d);if(over)window.dispatchEvent(new Event("site-content-updated"))
 }catch(e){console.warn("Content not loaded, using built-in content.",e)}
 clearTimeout(t);if(!over)fin()})()});
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
