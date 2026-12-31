@@ -5,6 +5,7 @@ const $=s=>document.querySelector(s),hd=$("header"),calm=matchMedia("(prefers-re
 
 let IMG=["assets/images/brand-identity.webp", "assets/images/campaign-design.webp", "assets/images/key-art.webp", "assets/images/publication-design.webp", "assets/images/digital-social.webp", "assets/images/website-design-placeholder.svg"],ALT=["stationery set", "three framed posters", "figure before a glowing doorway", "open book and hardcover", "phone with social tiles", "website screenshot placeholder"];
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const metric=(v,f)=>/^\d+$/.test(String(v==null?"":v))?String(v):String(f);
 const safeU=u=>/^https:\/\/[^\s"'<>&]+$/.test(u||"")?u:"",safeL=u=>/^https:\/\/\S+$/.test(u||"")?esc(u):"";
 // Content from the admin (Supabase). If it is empty, the built-in content below is used.
 const X=window.DBX||{},XS=X.settings||{},LIVE=!!(X.services&&X.services.length);
@@ -36,7 +37,7 @@ const page=(h,body)=>`<section class="view"><h2>${h}</h2>${body}</section>`;
 function route(){
 const h=location.hash.slice(1),m=h.match(/^project-([1-6])$/);let o="";
 if(h==="about-me")o=page("The designer behind <em>the visuals.</em>",`<div class="two"><div class="ph ab"><img src="${$("#about img").src}" alt="Sample image: designer’s desk"></div><div><p class="lede">I’m Adegboyega Ridwan, a graphic designer and creative professional.</p><p>Through Illustrasuite, I create visual identities, promotional design, entertainment graphics, publications and campaigns. I aim for visuals that are polished, communicate ideas and tell stories.</p><p style="margin-top:24px"><a class="btn f" href="#portfolio">View my work</a> <a class="btn" href="#contact-us">Start a project</a></p></div></div>
-<div class="stats"><div><b>6+</b>Years of experience</div><div><b>4</b>Countries worked with</div><div><b>${S.length}</b>Design services</div></div>
+<div class="stats"><div><b>${metric(XS.aboutYears,6)}+</b>Years of experience</div><div><b>${metric(XS.aboutCountries,4)}</b>Countries worked with</div><div><b>${metric(XS.aboutServices,S.length)}</b>Design services</div></div>
 <h3 class="sub">How I work</h3><div class="cards"><div><h3>Precision</h3><p>Careful alignment, spacing and detail in every file.</p></div><div><h3>Structure</h3><p>Clear layouts and systems that stay consistent.</p></div><div><h3>Problem-solving</h3><p>Design choices that answer the brief.</p></div></div>
 <h3 class="sub">Experience</h3><p>Brands and teams across Nigeria, Ghana, the United States and France, including AfroAnimation, Cani Studio, Negos HUB Academy, Premium Designs and Spaces, and Aberdeen Commercial Ltd.</p>
 <h3 class="sub">Education</h3><p>B.Tech in Surveying and Geoinformatics, Federal University of Technology, Minna.</p>

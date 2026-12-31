@@ -61,4 +61,4 @@ Safety rules:
 - The admin signs you out after 30 minutes of inactivity.
 - If you use a custom Supabase domain instead of `*.supabase.co`, update `connect-src` in `admin/vercel.json`.
 
-How the sites use it: each site loads only **published** content and settings from Supabase when a visitor opens it. If Supabase is not set up, is empty, or is unreachable, the site shows its built-in content, so it never goes blank. Change something in the admin, set it to Published, and it appears on the site at the next page load.
+How the sites use it: each site loads only **published** content and settings from Supabase when a visitor opens it. If Supabase is not set up, is empty, or is unreachable, the site shows its built-in content, so it never goes blank. Change something in the admin, set it to Published, and it appears on the site at the next page load. The Illustrasuite **Site Settings** page also lets you edit the About page’s years-of-experience, countries-worked-with and design-services metrics.

@@ -36,5 +36,5 @@ const cl=X.clients;if(cl&&cl.length){const fig=(c,h)=>`<figure${h?' aria-hidden=
 const set=Array.from({length:Math.max(1,Math.ceil(12/cl.length))},()=>cl).flat();q(".br").innerHTML=set.map(c=>fig(c,0)).join("")+set.map(c=>fig(c,1)).join("")}
 const ts=X.testimonials;if(ts&&ts.length){const ap=ts.filter(t=>t.ap),sec=q(".swiper").closest("section");
 if(!ap.length)sec.remove();else q(".swiper-wrapper").innerHTML=ap.map(t=>`<div class="swiper-slide"><div class="av${img(t.img)?" has":""}">${img(t.img)?`<img src="${img(t.img)}" alt="${e(t.t)}" loading="lazy">`:e(String(t.t||"?")[0].toUpperCase())}</div>${t.sample?'<b class="tag">SAMPLE FOR TESTING, NOT A REAL REVIEW</b>':""}<p>“${e(t.d)}”</p><p class="mute">${[t.t,t.o,t.k].filter(Boolean).map(e).join(" · ")}</p></div>`).join("")}
-const fp=qa("footer p.mute").find(x=>/to be added/i.test(x.textContent));const l=[S.email,S.phone].filter(Boolean);if(fp&&l.length)fp.innerHTML=l.map(e).join("<br>")}
+const fp=qa("footer p.mute").find(x=>/to be added/i.test(x.textContent));if(fp&&S.email)fp.textContent=e(S.email)}
 })();
