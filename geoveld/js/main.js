@@ -7,8 +7,6 @@ const VSN_LINK=((window.DBX&&window.DBX.settings)||{}).vsn||"";
 $("#mn").onclick=()=>{const o=hd.classList.toggle("open");$("#mn").setAttribute("aria-expanded",o)};
 $("nav").onclick=e=>{if(e.target.closest("a")){hd.classList.remove("open");$("#mn").setAttribute("aria-expanded",false)}};
 let ly=0;addEventListener("scroll",()=>{const y=scrollY;hd.classList.toggle("on",y>30);hd.classList.toggle("hide",y>ly&&y>260&&!hd.classList.contains("open"));ly=y},{passive:true});
-// Service image preview that follows the cursor (desktop only)
-const pk=$("#pk");if(matchMedia("(hover:hover) and (pointer:fine)").matches)$$(".row").forEach(r=>{const m=$("img",r);if(!m)return;r.onmouseenter=()=>{pk.src=m.src;pk.classList.add("on")};r.onmouseleave=()=>pk.classList.remove("on");r.onmousemove=e=>{pk.style.transform=`translate(${e.clientX+28}px,${e.clientY-110}px)`}});
 if(!ok){pre.remove()}else{
 gsap.registerPlugin(ScrollTrigger);let L;
 if(window.Lenis){L=new Lenis();L.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>L.raf(t*1000));gsap.ticker.lagSmoothing(0)}
@@ -22,7 +20,7 @@ if(window.SplitType){const s=new SplitType("#stmt",{types:"words"});gsap.fromTo(
 $$(".rv").forEach(e=>gsap.from(e,{opacity:0,y:36,duration:.9,ease:"power3.out",scrollTrigger:{trigger:e,start:"top 90%"}}));
 $$(".cl").forEach(e=>{gsap.from(e,{clipPath:"inset(0 0 100% 0)",duration:1.3,ease:"power4.inOut",scrollTrigger:{trigger:e,start:"top 85%"}});gsap.fromTo($(".im",e),{scale:1.3},{scale:1,ease:"none",scrollTrigger:{trigger:e,start:"top bottom",end:"bottom top",scrub:true}})});
 $$(".stp").forEach((e,i)=>{gsap.from($(".bar",e),{scaleX:0,transformOrigin:"left",duration:1.2,delay:i*.12,ease:"power3.inOut",scrollTrigger:{trigger:e,start:"top 88%"}});gsap.from($(".dot",e),{scale:0,duration:.5,delay:i*.12,scrollTrigger:{trigger:e,start:"top 88%"}})});
-gsap.from(".fg>div",{opacity:0,y:30,stagger:.1,duration:.8,ease:"power3.out",scrollTrigger:{trigger:".fg",start:"top 90%"}});gsap.from(".big",{yPercent:45,opacity:0,duration:1.4,ease:"power3.out",scrollTrigger:{trigger:"footer",start:"top 85%"}})}
+gsap.from(".fg>div",{opacity:0,y:30,stagger:.1,duration:.8,ease:"power3.out",scrollTrigger:{trigger:".fg",start:"top 90%"}})}
 
 // Contact and social links come from the admin (Site settings). Empty ones show as inactive icons.
 // Email: an address. WhatsApp: a number with country code, or a https:// link. Others: https:// links.
