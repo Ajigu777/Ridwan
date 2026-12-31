@@ -17,10 +17,7 @@ let seen;try{seen=sessionStorage.getItem("g");sessionStorage.setItem("g",1)}catc
 if(seen){pre.remove();intro()}else{const n={v:0};gsap.fromTo("#bar",{scaleX:0},{scaleX:1,duration:1.3,ease:"power2.inOut"});gsap.to(n,{v:100,duration:1.3,ease:"power2.inOut",onUpdate:()=>$("#cnt").textContent=String(Math.round(n.v)).padStart(2,"0"),onComplete:()=>gsap.to(pre,{yPercent:-100,duration:.9,ease:"power4.inOut",onComplete:()=>{pre.remove();intro()}})})}
 gsap.to(".hw",{yPercent:10,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
 if(window.SplitType){const s=new SplitType("#stmt",{types:"words"});gsap.fromTo(s.words,{opacity:.18},{opacity:1,stagger:.06,ease:"none",scrollTrigger:{trigger:"#stmt",start:"top 80%",end:"bottom 55%",scrub:true}})}
-const reveal=e=>gsap.from(e,{opacity:0,y:36,duration:.9,ease:"power3.out",scrollTrigger:{trigger:e,start:"top 90%"}});
-$$(".rv").filter(e=>!e.matches("#services .row")).forEach(reveal);
-const revealServices=()=>{$$("#services .row.rv").forEach(e=>{if(e.dataset.reveal)return;e.dataset.reveal="1";reveal(e)});ScrollTrigger.refresh()};
-window.addEventListener("site-content-updated",revealServices);revealServices();
+$$(".rv").forEach(e=>gsap.from(e,{opacity:0,y:36,duration:.9,ease:"power3.out",scrollTrigger:{trigger:e,start:"top 90%"}}));
 $$(".cl").forEach(e=>{gsap.from(e,{clipPath:"inset(0 0 100% 0)",duration:1.3,ease:"power4.inOut",scrollTrigger:{trigger:e,start:"top 85%"}});gsap.fromTo($(".im",e),{scale:1.3},{scale:1,ease:"none",scrollTrigger:{trigger:e,start:"top bottom",end:"bottom top",scrub:true}})});
 $$(".stp").forEach((e,i)=>{gsap.from($(".bar",e),{scaleX:0,transformOrigin:"left",duration:1.2,delay:i*.12,ease:"power3.inOut",scrollTrigger:{trigger:e,start:"top 88%"}});gsap.from($(".dot",e),{scale:0,duration:.5,delay:i*.12,scrollTrigger:{trigger:e,start:"top 88%"}})});
 gsap.from(".fg>div",{opacity:0,y:30,stagger:.1,duration:.8,ease:"power3.out",scrollTrigger:{trigger:".fg",start:"top 90%"}})}
