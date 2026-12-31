@@ -15,7 +15,7 @@ const sb=window.supabase.createClient(C.SUPABASE_URL.replace(/\/$/,""),K,{auth:{
 const[c,s]=await Promise.all([sb.from("content_items").select("*").eq("site",SITE).eq("status","published").order("sort"),sb.from("site_settings").select("data").eq("site",SITE).maybeSingle()]);
 const d={};if(!c.error)(c.data||[]).forEach(r=>(d[r.collection]=d[r.collection]||[]).push({...r.data,id:r.id,sample:r.is_sample}));
 if(!s.error&&s.data)d.settings=s.data.data||{};
-if(!over){window.DBX=d;apply(d)}
+window.DBX=d;apply(d);window.dispatchEvent(new Event("site-content-updated"))
 }catch(e){console.warn("Content not loaded, using built-in content.",e)}
 clearTimeout(t);if(!over)fin()})()});
 const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
