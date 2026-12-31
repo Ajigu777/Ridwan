@@ -102,11 +102,11 @@ if(act=="nav"){S.nav=!S.nav;render()}
 if(act=="close"){S.edit=null;render()}
 if(act=="new"){S.edit={c,draft:{status:"draft",sample:0}};render()}
 if(act=="ed"){S.edit={c,id,draft:{...arr.find(i=>i.id==id)}};render()}
-if(act=="pk"){if(a.dataset.w=="s"){syncSet();S.spick={k:a.dataset.k,m:a.dataset.m}}else{syncDraft();S.edit.pick={k:a.dataset.k,m:a.dataset.m}}render()}
+if(act=="pk"){if(a.dataset.w=="s"){syncSet();if(S.edit)S.edit.pick=null;S.spick={k:a.dataset.k,m:a.dataset.m}}else{syncDraft();S.spick=null;S.edit.pick={k:a.dataset.k,m:a.dataset.m}}render()}
 if(act=="pclose"){if(S.edit)S.edit.pick=null;S.spick=null;render()}
 if(act=="pr"){if(a.dataset.w=="s"){syncSet();S.setDraft[a.dataset.k]=""}else{syncDraft();S.edit.draft[a.dataset.k]=""}render()}
 if(act=="gr"){syncDraft();S.edit.draft[a.dataset.k].splice(+a.dataset.i,1);render()}
-if(act=="ps"){const inSet=!(S.edit&&S.edit.pick),p=inSet?S.spick:S.edit.pick,d=inSet?S.setDraft:S.edit.draft;if(p.m=="img"){d[p.k]=a.dataset.u;if(inSet)S.spick=null;else S.edit.pick=null}else{const l=d[p.k]=d[p.k]||[],i=l.indexOf(a.dataset.u);i<0?l.push(a.dataset.u):l.splice(i,1)}render();toast(p.m=="img"?"Image selected":(d[p.k]||[]).length+" selected")}
+if(act=="ps"){const inSet=!!S.spick,p=inSet?S.spick:S.edit.pick,d=inSet?S.setDraft:S.edit.draft;if(p.m=="img"){d[p.k]=a.dataset.u;if(inSet)S.spick=null;else S.edit.pick=null}else{const l=d[p.k]=d[p.k]||[],i=l.indexOf(a.dataset.u);i<0?l.push(a.dataset.u):l.splice(i,1)}render();toast(p.m=="img"?"Image selected":(d[p.k]||[]).length+" selected")}
 if(act=="fit0"||act=="fit1"){S.fill=act=="fit1";render()}
 if(act=="seed")await seedSite();
 if(act=="out")await signOut();
@@ -116,7 +116,7 @@ if(act=="dl"){if(S.del==id){const r=await sb.from("content_items").delete().eq("
 if(act=="md"){const m=S.media[+a.dataset.i];if(S.del==m.id){const r1=await sb.storage.from("media").remove([m.path]),r2=await sb.from("media").delete().eq("id",m.id);S.del=null;if(fail(r1,"Delete failed")||fail(r2,"Delete failed"))return render();S.media=S.media.filter(x=>x.id!=m.id);toast("Deleted");render()}else{S.del=m.id;render();setTimeout(()=>{if(S.del==m.id){S.del=null;render()}},3000)}}});
 document.addEventListener("input",e=>{const t=e.target;if(t.id=="q"){S.q=t.value;$("#list").innerHTML=rows(S.view)}if(t.closest&&t.closest("#sf"))serp();if(t.dataset&&t.dataset.alt!==undefined)S.media[+t.dataset.alt].a=t.value});
 document.addEventListener("change",async e=>{const t=e.target;if(t.dataset.alt!==undefined){const m=S.media[+t.dataset.alt],r=await sb.from("media").update({alt:m.a}).eq("id",m.id);if(!fail(r,"Alt text not saved"))toast("Alt text saved")}if(t.id=="fi")await upload([...t.files]);
-if(t.id=="dfi"){const inSet=!(S.edit&&S.edit.pick);if(!inSet)syncDraft();const p=inSet?S.spick:S.edit.pick,d=inSet?S.setDraft:S.edit.draft;for(const f of[...t.files]){const m=await uploadOne(f);if(!m)continue;S.media.unshift(m);if(p.m=="img"){d[p.k]=m.u;if(inSet)S.spick=null;else S.edit.pick=null}else(d[p.k]=d[p.k]||[]).push(m.u)}render();toast("Image added")}});
+if(t.id=="dfi"){const inSet=!!S.spick;if(!inSet)syncDraft();const p=inSet?S.spick:S.edit.pick,d=inSet?S.setDraft:S.edit.draft;for(const f of[...t.files]){const m=await uploadOne(f);if(!m)continue;S.media.unshift(m);if(p.m=="img"){d[p.k]=m.u;if(inSet)S.spick=null;else S.edit.pick=null}else(d[p.k]=d[p.k]||[]).push(m.u)}render();toast("Image added")}});
 document.addEventListener("submit",async e=>{e.preventDefault();if(e.target.closest("#gate"))return;const f=e.target,v=n=>f.elements[n]?f.elements[n].value.trim():"";
 if(f.id=="sf"){let bad=0;f.querySelectorAll("[data-e]").forEach(s=>{const ok=https(v(s.dataset.e));s.textContent=ok?"":"Link must start with https://";bad|=!ok});if(bad)return;const data={...DB().settings,...(S.setDraft||{})};[...f.elements].forEach(i=>{if(i.name)data[i.name]=i.value.trim()});const r=await sb.from("site_settings").upsert({site:S.site,data});if(fail(r,"Settings not saved"))return;DB().settings=data;S.setDraft=null;toast("Settings saved");return render()}
 const{c,id}=S.edit,C=COL[c];let bad=0;f.querySelectorAll("[data-e]").forEach(s=>s.textContent="");
