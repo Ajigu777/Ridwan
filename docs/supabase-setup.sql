@@ -1,4 +1,4 @@
--- =====================================================================
+git -- =====================================================================
 -- Illustrasuite + Geoveld admin: Supabase setup (run once, in the SQL Editor)
 -- DRAFT: not yet run against a real project. Try it on a fresh project first.
 -- Never put the secret key (sb_secret_...) in any website or admin page.
