@@ -102,3 +102,4 @@ header.open nav{display:flex}
 .pj .ph:before,.gl>button:before,.wi:before{content:"";position:absolute;inset:-24px;background:var(--bg) center/cover no-repeat;filter:blur(22px) brightness(.55);pointer-events:none}
 .pj .ph img,.gl>button img,.wi img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .wg{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.swiper-slide>p:first-of-type{font-size:clamp(16px,1.8vw,21px);line-height:1.5}
